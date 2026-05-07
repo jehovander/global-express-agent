@@ -1,9 +1,9 @@
 "use client";
 
-import { Code2, Plane, Ship, Package, Truck, Mail, Sparkles } from "lucide-react";
+import { Code2, Plane, Ship, Package, Truck, Mail, Sparkles, MessageSquare } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import LanguageToggle from "./LanguageToggle";
-import ChatWidget from "./ChatWidget";
+import FloatingChat from "./FloatingChat";
 import WhatsAppButton from "./WhatsAppButton";
 import type { PublicBusinessConfig } from "@/lib/business-config";
 
@@ -72,13 +72,14 @@ export default function PageContent({ business, sourceUrl }: Props) {
             </p>
 
             <div className="flex flex-wrap gap-3 items-center">
-              <a
-                href="#chat"
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-chat"))}
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold rounded-xl transition-colors"
               >
-                <Sparkles className="w-4 h-4" />
+                <MessageSquare className="w-4 h-4" />
                 {t.hero.ctaPrimary}
-              </a>
+              </button>
               <WhatsAppButton whatsappLink={business.whatsappLink} />
             </div>
 
@@ -149,12 +150,32 @@ export default function PageContent({ business, sourceUrl }: Props) {
         </div>
       </section>
 
-      {/* CHAT */}
-      <section id="chat" className="border-t border-zinc-900">
-        <div className="max-w-3xl mx-auto px-6 py-12">
-          <ChatWidget whatsappLink={business.whatsappLink} whatsappPhone={business.phone} />
+      {/* CHAT TEASER */}
+      <section className="border-t border-zinc-900">
+        <div className="max-w-5xl mx-auto px-6 py-12 text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1 mb-4 bg-emerald-500/10 border border-emerald-500/30 rounded-full text-xs text-emerald-300">
+            <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
+            {t.chat.poweredBy}
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-semibold mb-2">
+            {t.chat.heading}
+          </h2>
+          <p className="text-zinc-400 text-sm mb-6">
+            {t.chat.welcome.split(".")[0]}.
+          </p>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent("open-chat"))}
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold rounded-xl transition-colors"
+          >
+            <MessageSquare className="w-4 h-4" />
+            {t.hero.ctaPrimary}
+          </button>
         </div>
       </section>
+
+      {/* Floating widget — opens via event from any CTA */}
+      <FloatingChat whatsappLink={business.whatsappLink} whatsappPhone={business.phone} />
 
       {/* FOOTER */}
       <footer className="border-t border-zinc-900">
